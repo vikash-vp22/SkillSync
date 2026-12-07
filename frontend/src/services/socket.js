@@ -3,8 +3,11 @@ import store from "../redux/store.js";
 import { clearCredentials, setCredentials } from "../redux/authSlice.js";
 import { isLogoutInProgress, refreshAccessToken } from "./authService.js";
 
-// REST URL se /api path hata kar wahi backend origin Socket.IO connection ke liye use hota hai.
-const socketServerUrl = new URL(import.meta.env.VITE_API_URL).origin;
+// Relative /api production me current origin use karta hai; local absolute URL backend origin deta hai.
+const apiBaseUrl = import.meta.env.VITE_API_URL;
+const socketServerUrl = apiBaseUrl.startsWith("/")
+  ? window.location.origin
+  : new URL(apiBaseUrl).origin;
 let socket = null;
 let unsubscribeAuth = null;
 let socketOwners = 0;
